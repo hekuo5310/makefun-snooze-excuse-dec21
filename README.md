@@ -6,6 +6,8 @@ My entry for the make.fun bounty **Five Minutes, Alarm** (u-anhtan7d123-funniest
 
 > Five more minutes, alarm — I was mid-dream winning an argument, and if I get up now I'll never know what I said.
 
+The snooze is framed as research: the dream comeback is working, and waking up loses the transcript forever.
+
 **Referral:** [make.fun/r/71xd5hep](https://make.fun/r/71xd5hep) (code `71xd5hep`)
 
 ---

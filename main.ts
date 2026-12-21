@@ -1,19 +1,22 @@
-// Five Minutes, Alarm — entry for u-anhtan7d123-funniest-one-line-excuse-for-hitting-462a1403
+// Five Minutes, Alarm — snooze excuse entry.
+// Everyone has rehearsed the perfect comeback hours too late;
+// the dream version is winning right now, and waking up would
+// lose the transcript. That makes five more minutes feel like
+// research rather than laziness, which is the excuse's engine.
+// Addressing the alarm directly keeps it a negotiation.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Draft notes: the line is built to land in one read, with the
-// specific detail doing the work instead of a generic setup.
-// The cap check below mirrors the bounty gate so a local run
-// fails loudly rather than handing in an over-long entry.
-const entry = "Five more minutes, alarm — I was mid-dream winning an argument, and if I get up now I'll never know what I said.";
+const entry =
+  'Five more minutes, alarm — I was mid-dream winning an argument, ' +
+  "and if I get up now I'll never know what I said.";
 
+// Gate cap is 200 characters on one line.
 const cap = 200;
-if ([...entry].length > cap) {
-  throw new Error(`entry is ${[...entry].length} characters, cap is ${cap}`);
+if ([...entry].length > cap || entry.includes('\n')) {
+  throw new Error(`entry breaks the ${cap}-character one-line cap`);
 }
 
-// Local runs can redirect output; the grader uses /output.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'entry.txt'), entry, 'utf8');
